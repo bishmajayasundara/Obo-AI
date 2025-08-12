@@ -1,0 +1,35 @@
+### Root endpoint
+GET http://127.0.0.1:8000/
+
+HTTP/1.1 200  - OK
+date: Mon, 11 Aug 2025 19:17:46 GMT
+server: uvicorn
+content-length: 48
+content-type: application/json
+connection: close
+### Get all users
+GET http://127.0.0.1:8000/users/
+
+HTTP/1.1 200  - OK
+date: Mon, 11 Aug 2025 19:22:49 GMT
+server: uvicorn
+content-length: 48
+content-type: application/json
+connection: close
+### Create a new user
+POST http://127.0.0.1:8000/users/
+Content-Type: application/json
+
+{
+  "email": "testuser@example.com",
+  "name": "Test User",
+  "age": 25,
+  "password": "mypassword123"
+}
+
+HTTP/1.1 200  - OK
+date: Mon, 11 Aug 2025 19:18:24 GMT
+server: uvicorn
+content-length: 2
+content-type: application/json
+connection: close

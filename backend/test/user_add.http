@@ -1,0 +1,78 @@
+/*
+# User API Test Notebook
+
+This notebook contains HTTP requests to test the User API endpoints.
+
+## Currently Implemented Endpoints:
+- GET /users/ - Get all users
+- POST /users/ - Create a new user
+
+## Endpoints to be Implemented:
+- GET /users/{id} - Get a specific user by ID
+- PUT /users/{id} - Update a user
+- DELETE /users/{id} - Delete a user
+*/
+### Get all users
+GET http://localhost:8000/users
+Accept: application/json
+
+HTTP/1.1 307  - Temporary Redirect
+date: Tue, 12 Aug 2025 03:42:41 GMT
+server: uvicorn
+content-length: 0
+location: http://localhost:8000/users/
+connection: close
+
+HTTP/1.1 200  - OK
+date: Tue, 12 Aug 2025 03:42:41 GMT
+server: uvicorn
+content-length: 187
+content-type: application/json
+connection: close
+### Add a new user
+POST http://localhost:8000/users/
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "u003",
+  "email": "new.user@example.com",
+  "name": "New User",
+  "age": 22,
+  "password": "newuserpass",
+  "creation": "2025-08-11T10:00:00",
+  "updated_at": "2025-08-11T10:00:00"
+}
+
+HTTP/1.1 307  - Temporary Redirect
+date: Tue, 12 Aug 2025 03:51:34 GMT
+server: uvicorn
+content-length: 0
+location: http://localhost:8000/users/
+connection: close
+
+HTTP/1.1 200  - OK
+date: Tue, 12 Aug 2025 03:51:34 GMT
+server: uvicorn
+content-length: 187
+content-type: application/json
+connection: close
+### Get user by ID (Not implemented in backend yet)
+# This endpoint needs to be implemented in backend/app/routes/user_routes.py
+# GET http://localhost:8000/users/689a2a48d74dc11fbe501667
+# Accept: application/json
+### Update user (Not implemented in backend yet)
+# This endpoint needs to be implemented in backend/app/routes/user_routes.py
+# PUT http://localhost:8000/users/689a2a48d74dc11fbe501667
+# Content-Type: application/json
+# Accept: application/json
+#
+# {
+#   "name": "Bob Jones Updated",
+#   "age": 29,
+#   "email": "bob.jones.updated@example.com"
+# }
+### Delete user (Not implemented in backend yet)
+# This endpoint needs to be implemented in backend/app/routes/user_routes.py
+# DELETE http://localhost:8000/users/689a2a48d74dc11fbe501667
+# Accept: application/json
